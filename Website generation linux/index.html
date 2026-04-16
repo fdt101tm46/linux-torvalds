@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Linus Torvalds — A Tribute</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<!-- ===== GRUB BOOTLOADER ===== -->
+<div id="grub-screen" class="grub-screen" hidden>
+  <div class="grub-logo">GNU GRUB version 2.06</div>
+  <div class="grub-menu">
+    <div class="grub-menu-item active">* Linus Torvalds Tribute OS</div>
+    <div class="grub-menu-item">  Windows (not recommended)</div>
+    <div class="grub-menu-item">  Recovery Mode</div>
+  </div>
+  <div class="grub-countdown">
+    Booting in <span class="grub-countdown-num">5</span>s...
+  </div>
+</div>
+
+<!-- ===== LOGIN SCREEN ===== -->
+<div id="login-screen" class="login-screen" hidden>
+  <div class="login-container">
+    <div class="login-banner">
+      <div class="login-banner-title">linus.tribute.sys</div>
+      <div style="color:#888; font-size:.85rem;">Linux Tribute OS — kernel v6.5</div>
+    </div>
+    <div class="login-prompt-line">
+      <span class="login-label">login:</span>
+      <input type="text" class="login-input-field" id="login-username-field" readonly>
+    </div>
+    <div class="login-prompt-line">
+      <span class="login-label">password:</span>
+      <input type="password" class="login-input-field login-password-field" id="login-password-field" readonly>
+    </div>
+    <div id="login-welcome-msg" class="login-welcome-msg" style="display:none;"></div>
+  </div>
+</div>
+
+<!-- ===== SYSTEM INFO BAR ===== -->
+<div id="system-info-bar" class="system-info-bar" hidden>
+  <div class="sysinfo-item">
+    <span class="sysinfo-label">kernel:</span>
+    <span class="sysinfo-value">v6.5.0</span>
+  </div>
+  <div class="sysinfo-item">
+    <span class="sysinfo-label">cpu:</span>
+    <span class="sysinfo-value" id="sysinfo-cpu">0%</span>
+    <div class="sysinfo-bar">
+      <div class="sysinfo-bar-fill" id="sysinfo-cpu-bar" style="width:0%"></div>
+    </div>
+  </div>
+  <div class="sysinfo-item">
+    <span class="sysinfo-label">ram:</span>
+    <span class="sysinfo-value" id="sysinfo-ram">0%</span>
+    <div class="sysinfo-bar">
+      <div class="sysinfo-bar-fill" id="sysinfo-ram-bar" style="width:0%"></div>
+    </div>
+  </div>
+  <div class="sysinfo-item">
+    <span class="sysinfo-label">uptime:</span>
+    <span class="sysinfo-value" id="sysinfo-uptime">0:00:00</span>
+  </div>
+  <div class="sysinfo-item">
+    <span class="sysinfo-label">commits:</span>
+    <span class="sysinfo-value" id="sysinfo-commits">4300+</span>
+  </div>
+</div>
+
+<!-- ===== NOTIFICATIONS CONTAINER ===== -->
+<div id="notifications-container" class="notifications-container"></div>
+
+<!-- ===== DESKTOP OVERLAY ===== -->
+<div id="desktop-overlay" class="desktop-overlay">
+  <div class="desktop-wallpaper">
+    <div class="desktop-icons" id="desktop-icons"></div>
+  </div>
+  <div class="desktop-taskbar">
+    <button class="taskbar-btn">📁 Files</button>
+    <button class="taskbar-btn">📝 Terminal</button>
+    <button class="taskbar-btn">🌐 Browser</button>
+    <span class="taskbar-time" id="taskbar-time">00:00</span>
+  </div>
+</div>
+
+<!-- ===== FILE EXPLORER SIDEBAR ===== -->
+<div id="file-explorer-sidebar" class="file-explorer-sidebar">
+  <div class="fe-header">Linux File System</div>
+  <div class="fe-tree" id="fe-tree"></div>
+</div>
+
+<!-- ===== FILE MODAL ===== -->
+<div id="file-modal" class="file-modal">
+  <div class="file-modal-content">
+    <div class="file-modal-title" id="file-modal-title">Filename</div>
+    <div class="file-modal-body" id="file-modal-body">Loading...</div>
+  </div>
+</div>
+
+<!-- ===== TERMINAL EASTER EGG MODAL ===== -->
+<div id="term-modal" class="term-modal" hidden>
+  <div class="term-modal-box">
+    <div class="term-scanlines"></div>
+    <div class="term-modal-hdr">
+      <div class="term-wm-dots">
+        <span class="terminal-dot red"></span>
+        <span class="terminal-dot yellow"></span>
+        <span class="terminal-dot green"></span>
+      </div>
+      <span class="term-modal-title">visitor@linus-tribute: ~</span>
+      <div class="term-wm-btns">
+        <button class="term-wm-btn" id="term-btn-min" title="Minimize">─</button>
+        <button class="term-wm-btn" id="term-btn-max" title="Maximize">□</button>
+        <button class="term-modal-x" id="term-btn-close" title="Close">&times;</button>
+      </div>
+    </div>
+    <div class="term-modal-output" id="term-modal-output"></div>
+    <div class="term-modal-input-row">
+      <span class="term-prompt-label">visitor@linus-tribute:~$</span>
+      <input type="text" class="term-input-field" id="term-input-field" autocomplete="off" spellcheck="false" placeholder="">
+    </div>
+    <div class="term-hint">
+      <kbd>Tab</kbd> autocomplete &nbsp;·&nbsp; <kbd>↑↓</kbd> history &nbsp;·&nbsp; <kbd>`</kbd> toggle &nbsp;·&nbsp; type <kbd>help</kbd>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SCREENSAVER ===== -->
+<div id="screensaver-overlay" class="screensaver-overlay">
+  <canvas id="screensaver-canvas"></canvas>
+  <div class="screensaver-clock" id="screensaver-clock">00:00:00</div>
+  <div class="screensaver-wake-hint">Press any key or move mouse to wake</div>
+</div>
+
+<!-- ===== NAV ===== -->
+<nav class="site-nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <span class="prompt">root@tribute:~$</span>
+      <span class="cursor"></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html" class="active">~/home</a></li>
+      <li><a href="about.html">~/about</a></li>
+      <li><a href="achievements.html">~/achievements</a></li>
+      <li><a href="blog/index.html">~/blog</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ===== HERO ===== -->
+<header class="hero">
+  <canvas id="matrix-canvas"></canvas>
+  <div class="hero-content">
+    <span class="hero-badge fade-in">// tribute website</span>
+    <h1 class="hero-title fade-in-delay-1">Linus<br>Torvalds</h1>
+    <p class="hero-subtitle fade-in-delay-2">
+      <span id="typed-text"></span><span class="typed-cursor"></span>
+    </p>
+    <div class="hero-cta fade-in-delay-3">
+      <a href="about.html" class="btn btn-primary">&gt; ./about.sh</a>
+      <a href="achievements.html" class="btn btn-outline">&gt; ./achievements.sh</a>
+    </div>
+  </div>
+</header>
+
+<!-- ===== INTRO ===== -->
+<main>
+  <section class="section">
+    <div class="section-header">
+      <span class="section-label">// introduction</span>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="terminal">
+      <div class="terminal-header">
+        <span class="terminal-dot red"></span>
+        <span class="terminal-dot yellow"></span>
+        <span class="terminal-dot green"></span>
+        <span class="terminal-title">linus@kernel.org — bash</span>
+      </div>
+      <div class="terminal-body">
+        <span class="line"><span class="prompt-char">$</span><span class="cmd">whoami</span></span>
+        <span class="line output">Linus Benedict Torvalds</span>
+        <span class="line">&nbsp;</span>
+        <span class="line"><span class="prompt-char">$</span><span class="cmd">cat /proc/origin</span></span>
+        <span class="line output">Born: <span class="highlight">December 28, 1969</span> — Helsinki, Finland</span>
+        <span class="line output">Citizenship: <span class="highlight">Finnish-American</span></span>
+        <span class="line output">Occupation: <span class="highlight">Software Engineer, Kernel Maintainer</span></span>
+        <span class="line">&nbsp;</span>
+        <span class="line"><span class="prompt-char">$</span><span class="cmd">git log --oneline --all | head -3</span></span>
+        <span class="line output"><span class="highlight">1991</span>  Initial Linux kernel release (v0.01)</span>
+        <span class="line output"><span class="highlight">2005</span>  Created Git version control system</span>
+        <span class="line output"><span class="highlight">2023</span>  Linux kernel v6.x — 27M+ lines of code</span>
+        <span class="line">&nbsp;</span>
+        <span class="line"><span class="prompt-char">$</span><span class="cmd">echo $LEGACY</span></span>
+        <span class="line output"><span class="highlight">Changed the world. One commit at a time.</span></span>
+      </div>
+    </div>
+
+    <!-- Intro text -->
+    <p>
+      Linus Torvalds is the Finnish-American software engineer who forever altered the
+      trajectory of modern computing. On <strong style="color:var(--green)">August 25, 1991</strong>,
+      a 21-year-old computer science student posted a modest message to the
+      <code>comp.os.minix</code> newsgroup announcing a "free operating system
+      (just a hobby, won't be big and professional like gnu)".
+    </p>
+    <p>
+      That hobby became <strong style="color:var(--green)">Linux</strong> — today powering
+      every Android phone, the majority of the world's servers, all of the top 500
+      supercomputers, and the International Space Station. Torvalds' insistence on open,
+      meritocratic collaboration redefined what software development could look like.
+    </p>
+  </section>
+
+  <!-- ===== QUOTE GENERATOR ===== -->
+  <section class="section" style="padding-top:0">
+    <div class="section-header">
+      <span class="section-label">// fortune | linus</span>
+      <div class="section-line"></div>
+    </div>
+    <div class="quote-gen-box">
+      <span class="quote-big-mark">"</span>
+      <p id="quote-gen-text" class="quote-gen-text"></p>
+      <cite id="quote-gen-cite" class="quote-gen-cite"></cite>
+      <button id="quote-gen-btn" class="btn btn-outline quote-gen-btn">
+        $ fortune --next
+      </button>
+    </div>
+  </section>
+
+  <!-- ===== STATS ===== -->
+  <section class="section" style="padding-top:0">
+    <div class="section-header">
+      <span class="section-label">// by the numbers</span>
+      <div class="section-line"></div>
+    </div>
+    <div class="stats-blob-grid">
+      <div class="card">
+        <div class="blob"></div>
+        <div class="bg">
+          <span class="stat-number" data-count="30" data-suffix="+">0+</span>
+          <span class="stat-label">Years of Linux</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="blob"></div>
+        <div class="bg">
+          <span class="stat-number" data-count="27" data-suffix="M+">0M+</span>
+          <span class="stat-label">Lines of Kernel Code</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="blob"></div>
+        <div class="bg">
+          <span class="stat-number" data-count="96" data-suffix="%">0%</span>
+          <span class="stat-label">Top 500 Supercomputers</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="blob"></div>
+        <div class="bg">
+          <span class="stat-number" data-count="4000" data-suffix="+">0+</span>
+          <span class="stat-label">Contributing Developers</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== QUICK LINKS ===== -->
+  <section class="section" style="padding-top:0">
+    <div class="section-header">
+      <span class="section-label">// explore</span>
+      <div class="section-line"></div>
+    </div>
+    <div class="explore-grid">
+
+      <!-- Card 1: Biography -->
+      <a href="about.html" class="explore-link">
+        <p class="explore-card-title">Biography — Who Is Linus?</p>
+        <div class="card">
+          <div class="wrap">
+            <div class="terminal">
+              <hgroup class="head">
+                <p class="title">
+                  <svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" height="16px" width="16px">
+                    <path d="M7 15L10 12L7 9M13 15H17M7.8 21H16.2C17.8802 21 18.7202 21 19.362 20.673C19.9265 20.3854 20.3854 19.9265 20.673 19.362C21 18.7202 21 17.8802 21 16.2V7.8C21 6.11984 21 5.27976 20.673 4.63803C20.3854 4.07354 19.9265 3.6146 19.362 3.32698C18.7202 3 17.8802 3 16.2 3H7.8C6.11984 3 5.27976 3 4.63803 3.32698C4.07354 3.6146 3.6146 4.07354 3.32698 4.63803C3 5.27976 3 6.11984 3 7.8V16.2C3 17.8802 3 18.7202 3.32698 19.362C3.6146 19.9265 4.07354 20.3854 4.63803 20.673C5.27976 21 6.11984 21 7.8 21Z"></path>
+                  </svg>
+                  Terminal
+                </p>
+                <button type="button" tabindex="-1" class="copy_toggle">
+                  <svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" height="16px" width="16px">
+                    <path d="M9 5h-2a2 2 0 0 0 -2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-12a2 2 0 0 0 -2 -2h-2"></path>
+                    <path d="M9 3m0 2a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v0a2 2 0 0 1 -2 2h-2a2 2 0 0 1 -2 -2z"></path>
+                  </svg>
+                </button>
+              </hgroup>
+              <div class="body">
+                <pre class="pre"><code>$&nbsp;</code><code>cat&nbsp;</code><code data-cmd="linus/biography.txt" class="cmd"></code></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+      </a>
+
+      <!-- Card 2: Milestones -->
+      <a href="achievements.html" class="explore-link">
+        <p class="explore-card-title">Milestones — Achievements</p>
+        <div class="card">
+          <div class="wrap">
+            <div class="terminal">
+              <hgroup class="head">
+                <p class="title">
+                  <svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" height="16px" width="16px">
+                    <path d="M7 15L10 12L7 9M13 15H17M7.8 21H16.2C17.8802 21 18.7202 21 19.362 20.673C19.9265 20.3854 20.3854 19.9265 20.673 19.362C21 18.7202 21 17.8802 21 16.2V7.8C21 6.11984 21 5.27976 20.673 4.63803C20.3854 4.07354 19.9265 3.6146 19.362 3.32698C18.7202 3 17.8802 3 16.2 3H7.8C6.11984 3 5.27976 3 4.63803 3.32698C4.07354 3.6146 3.6146 4.07354 3.32698 4.63803C3 5.27976 3 6.11984 3 7.8V16.2C3 17.8802 3 18.7202 3.32698 19.362C3.6146 19.9265 4.07354 20.3854 4.63803 20.673C5.27976 21 6.11984 21 7.8 21Z"></path>
+                  </svg>
+                  Terminal
+                </p>
+                <button type="button" tabindex="-1" class="copy_toggle">
+                  <svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" height="16px" width="16px">
+                    <path d="M9 5h-2a2 2 0 0 0 -2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-12a2 2 0 0 0 -2 -2h-2"></path>
+                    <path d="M9 3m0 2a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v0a2 2 0 0 1 -2 2h-2a2 2 0 0 1 -2 -2z"></path>
+                  </svg>
+                </button>
+              </hgroup>
+              <div class="body">
+                <pre class="pre"><code>$&nbsp;</code><code>ls&nbsp;</code><code data-cmd="linus/achievements/" class="cmd"></code></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+      </a>
+
+      <!-- Card 3: Blog -->
+      <a href="blog/index.html" class="explore-link">
+        <p class="explore-card-title">The Blog</p>
+        <div class="card">
+          <div class="wrap">
+            <div class="terminal">
+              <hgroup class="head">
+                <p class="title">
+                  <svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" height="16px" width="16px">
+                    <path d="M7 15L10 12L7 9M13 15H17M7.8 21H16.2C17.8802 21 18.7202 21 19.362 20.673C19.9265 20.3854 20.3854 19.9265 20.673 19.362C21 18.7202 21 17.8802 21 16.2V7.8C21 6.11984 21 5.27976 20.673 4.63803C20.3854 4.07354 19.9265 3.6146 19.362 3.32698C18.7202 3 17.8802 3 16.2 3H7.8C6.11984 3 5.27976 3 4.63803 3.32698C4.07354 3.6146 3.6146 4.07354 3.32698 4.63803C3 5.27976 3 6.11984 3 7.8V16.2C3 17.8802 3 18.7202 3.32698 19.362C3.6146 19.9265 4.07354 20.3854 4.63803 20.673C5.27976 21 6.11984 21 7.8 21Z"></path>
+                  </svg>
+                  Terminal
+                </p>
+                <button type="button" tabindex="-1" class="copy_toggle">
+                  <svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" height="16px" width="16px">
+                    <path d="M9 5h-2a2 2 0 0 0 -2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-12a2 2 0 0 0 -2 -2h-2"></path>
+                    <path d="M9 3m0 2a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v0a2 2 0 0 1 -2 2h-2a2 2 0 0 1 -2 -2z"></path>
+                  </svg>
+                </button>
+              </hgroup>
+              <div class="body">
+                <pre class="pre"><code>$&nbsp;</code><code>vim&nbsp;</code><code data-cmd="linus/blog/latest.md" class="cmd"></code></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+      </a>
+
+    </div>
+  </section>
+</main>
+
+<!-- ===== FOOTER ===== -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <nav class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="achievements.html">Achievements</a>
+      <a href="blog/index.html">Blog</a>
+    </nav>
+    <p class="footer-copy">
+      A tribute to Linus Torvalds &mdash; made with &lt;3 and open source.<br>
+      <span style="color:var(--text-dim)">Linux&reg; is a registered trademark of Linus Torvalds.</span>
+    </p>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

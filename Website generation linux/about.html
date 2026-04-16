@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About — Linus Torvalds Tribute</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<!-- ===== NAV ===== -->
+<nav class="site-nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <span class="prompt">root@tribute:~$</span>
+      <span class="cursor"></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">~/home</a></li>
+      <li><a href="about.html" class="active">~/about</a></li>
+      <li><a href="achievements.html">~/achievements</a></li>
+      <li><a href="blog/index.html">~/blog</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main>
+  <!-- ===== ABOUT HEADER ===== -->
+  <section class="section" style="padding-bottom:0">
+    <div class="section-header">
+      <span class="section-label">// cat about.md</span>
+      <div class="section-line"></div>
+    </div>
+    <h1>Biography</h1>
+    <p style="color:var(--text-dim);max-width:680px;margin-top:.5rem">
+      The full story of the man who gave the world Linux and Git.
+    </p>
+  </section>
+
+  <!-- ===== PORTRAIT + BIO ===== -->
+  <section class="section">
+    <div class="about-grid">
+      <!-- Portrait card -->
+      <aside>
+        <div class="about-portrait">
+          <div id="linus-portrait" class="portrait-placeholder" style="white-space:pre;overflow:hidden;line-height:1;font-size:.65rem;font-family:monospace;color:var(--green);text-align:center;display:flex;align-items:center;justify-content:center;"></div>
+          <h3>Linus Torvalds</h3>
+          <p class="role">Linux Kernel Creator<br>Git Inventor</p>
+          <div class="about-tags">
+            <span class="tag">C</span>
+            <span class="tag">Assembly</span>
+            <span class="tag">Git</span>
+            <span class="tag">Linux</span>
+            <span class="tag">Open Source</span>
+            <span class="tag">FOSS</span>
+          </div>
+        </div>
+
+        <div class="terminal" style="margin-top:1.5rem">
+          <div class="terminal-header">
+            <span class="terminal-dot red"></span>
+            <span class="terminal-dot yellow"></span>
+            <span class="terminal-dot green"></span>
+            <span class="terminal-title">quick-facts.sh</span>
+          </div>
+          <div class="terminal-body">
+            <span class="line"><span class="prompt-char">$</span><span class="cmd">./quick-facts.sh</span></span>
+            <span class="line output">Born: <span class="highlight">28 Dec 1969</span></span>
+            <span class="line output">From: <span class="highlight">Helsinki, Finland</span></span>
+            <span class="line output">Lives: <span class="highlight">Portland, Oregon</span></span>
+            <span class="line output">Alma mater: <span class="highlight">Univ. of Helsinki</span></span>
+            <span class="line output">Employer: <span class="highlight">Linux Foundation</span></span>
+            <span class="line output">Editor: <span class="highlight">micro (was Emacs)</span></span>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Bio text -->
+      <div>
+        <h2>Early Life &amp; Education</h2>
+        <p>
+          Linus Benedict Torvalds was born on December 28, 1969, in Helsinki, Finland, into
+          a family with deep academic roots. His grandfather, Leo Törnqvist — a statistics
+          professor — first introduced young Linus to computing with a Commodore VIC-20.
+          The machine sparked a lifelong obsession.
+        </p>
+        <p>
+          He enrolled at the University of Helsinki to study computer science and in
+          <strong style="color:var(--green)">1990</strong> encountered Andrew Tanenbaum's
+          MINIX — a minimal Unix-like OS used for teaching. Frustrated by its limitations and
+          inspired by Richard Stallman's GNU project, Torvalds set about writing his own kernel
+          for the Intel 386 processor he had just purchased.
+        </p>
+
+        <h2 style="margin-top:2rem">The Birth of Linux</h2>
+        <p>
+          On <strong style="color:var(--green)">August 25, 1991</strong>, Torvalds posted
+          to the <code>comp.os.minix</code> newsgroup:
+        </p>
+        <div class="quote-block" style="margin:1.25rem 0">
+          <blockquote style="font-size:1rem">
+            Hello everybody out there using minix — I'm doing a (free) operating system
+            (just a hobby, won't be big and professional like gnu) for 386(486) AT clones.
+          </blockquote>
+          <cite>— Linus Torvalds, August 25, 1991</cite>
+        </div>
+        <p>
+          Version 0.01 contained roughly 10,000 lines of code. By 1994, Linux 1.0 was
+          released under the GNU GPL. The rest, as they say, is history.
+        </p>
+
+        <h2 style="margin-top:2rem">Git &amp; Beyond</h2>
+        <p>
+          In <strong style="color:var(--green)">2005</strong>, frustrated by the withdrawal
+          of free BitKeeper licences for the kernel team, Torvalds spent ten days writing
+          <strong style="color:var(--green)">Git</strong> — a distributed version control
+          system now used by over 100 million developers worldwide. It is arguably his
+          second greatest contribution to computing.
+        </p>
+        <p>
+          Today Torvalds lives in Portland, Oregon with his family. He continues to
+          lead kernel development through the Linux Foundation, reviewing and merging
+          patches from thousands of contributors every release cycle.
+        </p>
+
+        <!-- Skill bars -->
+        <h2 style="margin-top:2rem">Core Expertise</h2>
+        <div class="skill-list">
+          <div class="skill-item">
+            <label><span>Linux Kernel Development</span><span>99%</span></label>
+            <div class="skill-bar"><div class="skill-fill" data-width="99%"></div></div>
+          </div>
+          <div class="skill-item">
+            <label><span>C Programming</span><span>99%</span></label>
+            <div class="skill-bar"><div class="skill-fill" data-width="99%"></div></div>
+          </div>
+          <div class="skill-item">
+            <label><span>Git / Version Control</span><span>100%</span></label>
+            <div class="skill-bar"><div class="skill-fill" data-width="100%"></div></div>
+          </div>
+          <div class="skill-item">
+            <label><span>x86 Assembly</span><span>90%</span></label>
+            <div class="skill-bar"><div class="skill-fill" data-width="90%"></div></div>
+          </div>
+          <div class="skill-item">
+            <label><span>OS Design &amp; Architecture</span><span>98%</span></label>
+            <div class="skill-bar"><div class="skill-fill" data-width="98%"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== GIT COMMIT GRAPH ===== -->
+  <section class="section" style="padding-top:0">
+    <div class="section-header">
+      <span class="section-label">// git log --graph --oneline --decorate</span>
+      <div class="section-line"></div>
+    </div>
+    <h2 style="margin-bottom:.5rem">Git Graph: Life &amp; Legacy</h2>
+    <p style="color:var(--text-dim);font-size:.88rem;margin-bottom:2rem">
+      Key milestones rendered as a git commit history. Scroll down to reveal.
+    </p>
+    <div id="git-timeline-container" class="git-timeline-container"></div>
+  </section>
+
+  <!-- ===== TIMELINE ===== -->
+  <section class="section" style="padding-top:0">
+    <div class="section-header">
+      <span class="section-label">// git log --timeline</span>
+      <div class="section-line"></div>
+    </div>
+    <h2 style="margin-bottom:2.5rem">Life &amp; Career Timeline</h2>
+
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-year">1969</div>
+        <h3>Born in Helsinki, Finland</h3>
+        <p>December 28 — Linus Benedict Torvalds enters the world in the Finnish capital.</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">1981</div>
+        <h3>First Computer — Commodore VIC-20</h3>
+        <p>His grandfather Leo introduces him to programming. Linus is immediately hooked, spending hours writing BASIC programs.</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">1988</div>
+        <h3>University of Helsinki</h3>
+        <p>Enrols in the computer science department. Discovers Unix and C programming, setting the stage for everything to come.</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">1991</div>
+        <h3>Linux 0.01 Released</h3>
+        <p>Posts the legendary Usenet message. The initial kernel supports only Intel 386 hardware and has roughly 10,000 lines of code.</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">1992</div>
+        <h3>Linux Licensed Under GPL</h3>
+        <p>Switches from his own restrictive licence to the GNU GPL, enabling global collaboration and explosive growth.</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">1994</div>
+        <h3>Linux Kernel 1.0</h3>
+        <p>The first stable release ships. By now thousands of developers worldwide have contributed patches.</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">1997</div>
+        <h3>Moves to Silicon Valley</h3>
+        <p>Joins Transmeta Corporation in Santa Clara, California — relocating to the heart of the tech world.</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">2003</div>
+        <h3>Full-Time Kernel Steward</h3>
+        <p>Leaves Transmeta to maintain the Linux kernel under the Open Source Development Labs (later the Linux Foundation).</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">2005</div>
+        <h3>Creates Git</h3>
+        <p>Writes Git in just ten days after the BitKeeper controversy. The tool transforms software development globally.</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">2012</div>
+        <h3>Internet Hall of Fame</h3>
+        <p>Inducted into the inaugural class of the Internet Hall of Fame for his outstanding contributions.</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">2018</div>
+        <h3>Code of Conduct Pledge</h3>
+        <p>Takes a brief break and returns with renewed commitment to a respectful kernel development community.</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">Present</div>
+        <h3>Continuing the Mission</h3>
+        <p>Still the principal maintainer of the Linux kernel, reviewing thousands of patches each development cycle from Portland, Oregon.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ===== FOOTER ===== -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <nav class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="achievements.html">Achievements</a>
+      <a href="blog/index.html">Blog</a>
+    </nav>
+    <p class="footer-copy">A tribute to Linus Torvalds &mdash; made with &lt;3 and open source.</p>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Why Open Source Wins — Linus Torvalds Tribute Blog</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+
+<!-- ===== NAV ===== -->
+<nav class="site-nav">
+  <div class="nav-inner">
+    <a href="../index.html" class="nav-logo">
+      <span class="prompt">root@tribute:~$</span>
+      <span class="cursor"></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="../index.html">~/home</a></li>
+      <li><a href="../about.html">~/about</a></li>
+      <li><a href="../achievements.html">~/achievements</a></li>
+      <li><a href="index.html" class="active">~/blog</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main>
+  <!-- ===== POST HEADER ===== -->
+  <div class="post-header">
+    <span class="blog-tag">Open Source</span>
+    <h1>Why Open Source Wins Every Time</h1>
+    <div class="post-meta">
+      <span>📅 March 15, 2024</span>
+      <span>✍️ Tribute Editorial</span>
+      <span>⏱ 7 min read</span>
+    </div>
+  </div>
+
+  <!-- ===== POST BODY ===== -->
+  <article class="post-body">
+
+    <p>
+      When Linus Torvalds released Linux under the GPL in 1992, the conventional wisdom
+      was clear: serious software was built in secrecy, by paid teams, behind corporate walls.
+      The idea that volunteers spread across the globe, coordinating via email and newsgroups,
+      could produce a production-quality operating system seemed laughable.
+    </p>
+
+    <p>
+      Today, that "laughable" idea runs the internet.
+    </p>
+
+    <h2>The Economic Argument</h2>
+
+    <p>
+      Critics of open source once argued that without financial incentives — patents, trade
+      secrets, licensing revenue — developers had no reason to build quality software. This
+      argument has been empirically demolished.
+    </p>
+
+    <p>
+      The Linux kernel alone, according to a 2008 study, would cost approximately $1.4 billion
+      to develop from scratch using proprietary methods. The total GNU/Linux ecosystem was
+      estimated at over $10 billion. Yet it was built primarily by volunteers and community
+      contributors, with corporate involvement emerging only after the value was obvious.
+    </p>
+
+    <p>
+      The key insight is that <strong>most software is not a source of competitive advantage</strong>
+      — it is infrastructure. Companies that compete on the services, products, or data built
+      on top of software have every incentive to share the cost of building that underlying
+      infrastructure. This is why IBM, Google, Microsoft, Intel, Samsung, and thousands of
+      other companies contribute to the Linux kernel.
+    </p>
+
+    <div class="terminal">
+      <div class="terminal-header">
+        <span class="terminal-dot red"></span>
+        <span class="terminal-dot yellow"></span>
+        <span class="terminal-dot green"></span>
+        <span class="terminal-title">kernel-contributors.sh</span>
+      </div>
+      <div class="terminal-body">
+        <span class="line"><span class="prompt-char">$</span><span class="cmd">git log --format='%ae' v6.5 | sed 's/.*@//' | sort | uniq -c | sort -rn | head -10</span></span>
+        <span class="line output">  Top corporate contributors to Linux 6.5:</span>
+        <span class="line output">  <span class="highlight">1,847</span>  intel.com</span>
+        <span class="line output">  <span class="highlight">1,203</span>  linuxfoundation.org</span>
+        <span class="line output">    <span class="highlight">987</span>  google.com</span>
+        <span class="line output">    <span class="highlight">891</span>  redhat.com</span>
+        <span class="line output">    <span class="highlight">743</span>  ibm.com</span>
+        <span class="line output">    <span class="highlight">612</span>  samsung.com</span>
+        <span class="line output">    <span class="highlight">589</span>  huawei.com</span>
+        <span class="line output">    <span class="highlight">502</span>  microsoft.com</span>
+        <span class="line output">  <span class="highlight">+200</span>  other companies</span>
+        <span class="line output">  <span class="highlight">+2,100</span> individual contributors</span>
+      </div>
+    </div>
+
+    <h2>The Quality Argument</h2>
+
+    <p>
+      Eric S. Raymond, in his seminal essay <em>The Cathedral and the Bazaar</em>, articulated
+      what became known as Linus's Law:
+    </p>
+
+    <div class="quote-block">
+      <span class="quote-big-mark">"</span>
+      <blockquote>
+        Given enough eyeballs, all bugs are shallow.
+      </blockquote>
+      <cite>— Linus's Law, coined by Eric S. Raymond</cite>
+    </div>
+
+    <p>
+      Proprietary software is reviewed by however many engineers the vendor employs.
+      Open-source software is reviewed by everyone. Security researchers, academics,
+      students, hobbyists, and the developers of the thousands of projects that depend on
+      it — all have both the ability and the incentive to scrutinise the code.
+    </p>
+
+    <p>
+      This doesn't mean open-source software is bug-free. But it does mean that bugs,
+      especially security-critical ones, tend to be found and fixed faster. The Heartbleed
+      vulnerability in OpenSSL, once discovered, was patched within days by a global
+      community. Compare that to how long similar vulnerabilities have festered unseen
+      in proprietary codebases.
+    </p>
+
+    <h2>The Innovation Argument</h2>
+
+    <p>
+      Proprietary software development optimises for a company's specific market and
+      customer base. Open-source development optimises for technical excellence, because
+      that is how contributors earn respect in the meritocracy of the project.
+    </p>
+
+    <p>
+      The result is that foundational open-source projects — the Linux kernel, GCC, LLVM,
+      OpenSSL, SQLite, curl — often reach a level of robustness and performance that
+      proprietary alternatives cannot match. They are not constrained by a single vendor's
+      resource allocation or product roadmap. They evolve as the collective intelligence
+      of their communities dictates.
+    </p>
+
+    <p>
+      Consider the container revolution. Linux had the kernel primitives — namespaces and
+      cgroups — years before Docker popularised containers. The tooling needed only to be
+      built on top of what the community had already produced. The innovation cascades
+      because each layer builds on an open foundation.
+    </p>
+
+    <h2>The Torvalds Model</h2>
+
+    <p>
+      What Torvalds built was not just a kernel — it was a development model. The
+      Linux kernel's success demonstrated that:
+    </p>
+
+    <ul>
+      <li>Distributed, asynchronous collaboration can scale to tens of millions of lines of code.</li>
+      <li>Technical meritocracy produces better decisions than corporate hierarchy.</li>
+      <li>Transparency in development builds the trust necessary for wide adoption.</li>
+      <li>Releasing early and often accelerates feedback loops and improvement cycles.</li>
+      <li>A clear maintainer hierarchy prevents chaos without sacrificing openness.</li>
+    </ul>
+
+    <p>
+      This model was then codified into Git, which Torvalds also wrote, and which made it
+      possible for any project — not just operating system kernels — to adopt the same
+      distributed collaboration patterns.
+    </p>
+
+    <h2>The Counterarguments</h2>
+
+    <p>
+      The honest version of this argument has to acknowledge where open source struggles.
+      Many critical open-source libraries are maintained by one or two volunteers who
+      receive little recognition and no compensation. The <code>curl</code> saga,
+      <code>left-pad</code>, and the OpenSSL underfunding crisis before Heartbleed all
+      illustrate this systemic fragility.
+    </p>
+
+    <p>
+      Open source also struggles with documentation, UX design, and the long tail of
+      edge cases that enterprise customers demand. These are real weaknesses.
+    </p>
+
+    <p>
+      But the trajectory is clear. The Linux Foundation, the OpenSSF, GitHub Sponsors,
+      and corporate open-source programs are all attempts to address the sustainability
+      gap. The model is not perfect, but it is improving, and its advantages compound
+      in ways that proprietary alternatives simply cannot match.
+    </p>
+
+    <h2>The Verdict</h2>
+
+    <p>
+      Open source wins not because of ideology, but because of incentive structures.
+      When the software is the infrastructure and the value is in what you build on top of
+      it, sharing the cost of the foundation is rational. When quality is determined by
+      peer review rather than marketing budget, standards rise.
+    </p>
+
+    <p>
+      Linus Torvalds did not set out to change the world. He wanted a free operating system
+      for his new PC. But the model he chose — open, collaborative, meritocratic — turned
+      out to be the most powerful way humans have yet found to build complex software.
+    </p>
+
+    <p>
+      Thirty-three years later, the evidence is in. Show me the code.
+    </p>
+
+    <!-- Post nav -->
+    <nav class="post-nav">
+      <a href="post-1.html">← Previous: Linux at 30</a>
+      <a href="index.html">Back to Blog →</a>
+    </nav>
+
+  </article>
+</main>
+
+<!-- ===== FOOTER ===== -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <nav class="footer-links">
+      <a href="../index.html">Home</a>
+      <a href="../about.html">About</a>
+      <a href="../achievements.html">Achievements</a>
+      <a href="index.html">Blog</a>
+    </nav>
+    <p class="footer-copy">A tribute to Linus Torvalds &mdash; made with &lt;3 and open source.</p>
+  </div>
+</footer>
+
+<script src="../js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Linux at 30 — Linus Torvalds Tribute Blog</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+
+<!-- ===== NAV ===== -->
+<nav class="site-nav">
+  <div class="nav-inner">
+    <a href="../index.html" class="nav-logo">
+      <span class="prompt">root@tribute:~$</span>
+      <span class="cursor"></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="../index.html">~/home</a></li>
+      <li><a href="../about.html">~/about</a></li>
+      <li><a href="../achievements.html">~/achievements</a></li>
+      <li><a href="index.html" class="active">~/blog</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main>
+  <!-- ===== POST HEADER ===== -->
+  <div class="post-header">
+    <span class="blog-tag">Linux History</span>
+    <h1>Linux at 30: A Look Back at the Kernel That Changed the World</h1>
+    <div class="post-meta">
+      <span>📅 August 25, 2021</span>
+      <span>✍️ Tribute Editorial</span>
+      <span>⏱ 9 min read</span>
+    </div>
+  </div>
+
+  <!-- ===== POST BODY ===== -->
+  <article class="post-body">
+
+    <p>
+      On August 25, 1991, a 21-year-old computer science student sitting in his Helsinki
+      apartment typed a message into a Usenet newsgroup. It began with a modest disclaimer
+      that has since become one of the most famous understatements in technology history:
+    </p>
+
+    <div class="terminal">
+      <div class="terminal-header">
+        <span class="terminal-dot red"></span>
+        <span class="terminal-dot yellow"></span>
+        <span class="terminal-dot green"></span>
+        <span class="terminal-title">comp.os.minix — Aug 25, 1991</span>
+      </div>
+      <div class="terminal-body">
+        <span class="line output">From: torvalds@klaava.Helsinki.FI (Linus Benedict Torvalds)</span>
+        <span class="line output">Subject: What would you like to see most in minix?</span>
+        <span class="line">&nbsp;</span>
+        <span class="line output">"Hello everybody out there using minix —</span>
+        <span class="line output">I'm doing a (free) operating system (just a hobby,</span>
+        <span class="line output">won't be big and professional like gnu) for 386(486) AT</span>
+        <span class="line output">clones. This has been brewing since april, and is starting</span>
+        <span class="line output">to get ready. I'd like any feedback on things people</span>
+        <span class="line output">like/dislike in minix, as my OS resembles it somewhat</span>
+        <span class="line output">(same physical layout of the file-system (due to practical</span>
+        <span class="line output">reasons) among other things)."</span>
+      </div>
+    </div>
+
+    <p>
+      Thirty years on, that "hobby" runs on an estimated 3.5 billion Android devices,
+      powers 96% of the world's top web servers, runs every single one of the TOP 500
+      supercomputers, and even keeps the lights on aboard the International Space Station.
+      Not bad for something that wouldn't be "big and professional."
+    </p>
+
+    <h2>A Student Project That Scaled</h2>
+
+    <p>
+      The Linux story begins not with grand ambition but with a practical itch. Torvalds
+      had purchased a brand-new Intel 386 PC and wanted to run a Unix-like operating system
+      on it. MINIX — written by Andrew Tanenbaum for educational purposes — was the closest
+      thing available, but its licence restricted modification and redistribution.
+    </p>
+
+    <p>
+      So Torvalds did what good engineers do: he built his own. Version 0.01, never officially
+      released, contained about 10,000 lines of code. Version 0.02, shared on the FTP servers
+      of the University of Helsinki in September 1991, was rough around the edges but functional
+      enough to run the GNU bash shell and GCC compiler.
+    </p>
+
+    <p>
+      The crucial decision came in early 1992: switching the kernel's licence to the
+      <strong>GNU General Public Licence (GPL)</strong>. That single choice transformed Linux
+      from a personal project into a global collaboration. Anyone could take the source code,
+      modify it, and redistribute it — provided they kept it open. The GPL became the legal
+      backbone of the open-source movement.
+    </p>
+
+    <h2>The 1990s: Linux Goes Corporate</h2>
+
+    <p>
+      Through the mid-1990s, Linux grew steadily. Red Hat, SUSE, and Debian emerged as
+      the first major distributions, packaging the kernel with userland tools into something
+      ordinary users and businesses could install. The 1994 release of Linux 1.0 marked a
+      turning point — the kernel was now considered production-quality.
+    </p>
+
+    <p>
+      By 1996, Linux had been ported to architectures far beyond the original x86: Alpha,
+      SPARC, MIPS, PowerPC. The kernel was proving itself not just functional but remarkably
+      portable — a testament to the quality of its core abstractions.
+    </p>
+
+    <p>
+      The dot-com boom turbocharged adoption. Start-ups and internet companies discovered
+      that Linux could run web servers reliably at a fraction of the cost of proprietary
+      Unix systems. Apache, running on Linux, became the world's most popular web server.
+      The LAMP stack — Linux, Apache, MySQL, PHP — became the default foundation of the
+      early web.
+    </p>
+
+    <h2>The 2000s: From Servers to the World</h2>
+
+    <p>
+      In 2003, Torvalds made another pivotal move — he left Transmeta Corporation to maintain
+      the kernel full-time under the Open Source Development Labs (OSDL), later renamed the
+      Linux Foundation. For the first time, stewardship of the world's most important open-source
+      project had institutional backing.
+    </p>
+
+    <p>
+      Then came <strong>Git</strong>. In 2005, after a controversy over the BitKeeper version
+      control system that the kernel team had been using under a free licence, Torvalds sat
+      down and wrote a new distributed version control system from scratch. Ten days later,
+      Git existed. It would go on to become the universal standard for software version control,
+      adopted by virtually every software project on Earth.
+    </p>
+
+    <p>
+      In 2008, Google launched Android — a mobile operating system built on the Linux kernel.
+      Suddenly Linux was not just a server OS; it was the most widely deployed operating system
+      in the history of computing.
+    </p>
+
+    <h2>Linux at 30: The Numbers</h2>
+
+    <div class="terminal">
+      <div class="terminal-header">
+        <span class="terminal-dot red"></span>
+        <span class="terminal-dot yellow"></span>
+        <span class="terminal-dot green"></span>
+        <span class="terminal-title">linux-stats-2021.sh</span>
+      </div>
+      <div class="terminal-body">
+        <span class="line"><span class="prompt-char">$</span><span class="cmd">./linux-stats-2021.sh</span></span>
+        <span class="line output">Kernel version:      <span class="highlight">5.13 (at 30th birthday)</span></span>
+        <span class="line output">Lines of code:       <span class="highlight">~27.8 million</span></span>
+        <span class="line output">Active contributors: <span class="highlight">~4,300 per release cycle</span></span>
+        <span class="line output">Companies involved:  <span class="highlight">200+ (Intel, Google, Red Hat, IBM...)</span></span>
+        <span class="line output">Supported arch:      <span class="highlight">30+ CPU architectures</span></span>
+        <span class="line output">Commits per day:     <span class="highlight">~10,000 lines changed</span></span>
+        <span class="line output">Top500 supercomp:    <span class="highlight">100% (since 2017)</span></span>
+        <span class="line output">Web servers (top 1M):<span class="highlight">~96%</span></span>
+        <span class="line output">Android devices:     <span class="highlight">~3.5 billion</span></span>
+      </div>
+    </div>
+
+    <h2>The Philosophy That Made It Work</h2>
+
+    <p>
+      Linux's success is inseparable from the development philosophy Torvalds championed:
+      relentless pragmatism. He has never been interested in ideological purity. The kernel
+      includes proprietary firmware blobs where necessary. It has adopted new paradigms —
+      threading models, virtualization, container support — as they proved their worth.
+    </p>
+
+    <p>
+      The release cadence he established — roughly every ten weeks for major versions, with
+      a merge window followed by a stabilization period — has become a model for how large-scale
+      open-source projects should be run. It balances innovation with stability in a way that
+      benefits everyone from embedded systems engineers to enterprise IT departments.
+    </p>
+
+    <p>
+      Perhaps most importantly, Torvalds showed that the "cathedral" model of software development
+      — where a small group of experts designs everything in private before releasing — was not the
+      only way. The "bazaar" model, where development happens publicly with broad participation, could
+      produce software of higher quality precisely because more eyes caught more bugs.
+    </p>
+
+    <h2>What Comes Next</h2>
+
+    <p>
+      At 30, Linux shows no signs of slowing. The kernel continues to evolve to support new
+      hardware architectures, improved security features like control-flow integrity, better
+      real-time performance, and the relentless demands of cloud-native computing.
+    </p>
+
+    <p>
+      Torvalds himself remains the principal maintainer, though the process is now far more
+      distributed. A trusted hierarchy of subsystem maintainers shepherds patches up to him
+      for final review and inclusion. The kernel has outlasted every prediction of its
+      obsolescence and continues to be the most actively developed software project in history.
+    </p>
+
+    <p>
+      That 1991 Usenet post concluded: "PS. Yes — it's free of any minix code, and it has a
+      multi-threaded fs. It is NOT portable (uses 386 task switching etc), and it probably
+      never will support anything other than AT-harddisks, as that's all I have :-("
+    </p>
+
+    <p>
+      From a non-portable hobby running on one machine, to the operating system of the universe.
+      Happy 30th, Linux.
+    </p>
+
+    <!-- Post nav -->
+    <nav class="post-nav">
+      <a href="index.html">← Back to Blog</a>
+      <a href="post-2.html">Next: Why Open Source Wins →</a>
+    </nav>
+
+  </article>
+</main>
+
+<!-- ===== FOOTER ===== -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <nav class="footer-links">
+      <a href="../index.html">Home</a>
+      <a href="../about.html">About</a>
+      <a href="../achievements.html">Achievements</a>
+      <a href="index.html">Blog</a>
+    </nav>
+    <p class="footer-copy">A tribute to Linus Torvalds &mdash; made with &lt;3 and open source.</p>
+  </div>
+</footer>
+
+<script src="../js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blog — Linus Torvalds Tribute</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+
+<!-- ===== NAV ===== -->
+<nav class="site-nav">
+  <div class="nav-inner">
+    <a href="../index.html" class="nav-logo">
+      <span class="prompt">root@tribute:~$</span>
+      <span class="cursor"></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="../index.html">~/home</a></li>
+      <li><a href="../about.html">~/about</a></li>
+      <li><a href="../achievements.html">~/achievements</a></li>
+      <li><a href="index.html" class="active">~/blog</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main>
+  <!-- ===== HEADER ===== -->
+  <section class="section" style="padding-bottom:0">
+    <div class="section-header">
+      <span class="section-label">// cat /var/log/blog.log</span>
+      <div class="section-line"></div>
+    </div>
+    <h1>The Blog</h1>
+    <p style="color:var(--text-dim);max-width:680px;margin-top:.5rem">
+      Deep dives into Linux philosophy, kernel internals, and the culture of open-source software development.
+    </p>
+  </section>
+
+  <!-- ===== TERMINAL BANNER ===== -->
+  <section class="section" style="padding-top:1.5rem;padding-bottom:0">
+    <div class="terminal">
+      <div class="terminal-header">
+        <span class="terminal-dot red"></span>
+        <span class="terminal-dot yellow"></span>
+        <span class="terminal-dot green"></span>
+        <span class="terminal-title">blog-server.sh</span>
+      </div>
+      <div class="terminal-body">
+        <span class="line"><span class="prompt-char">$</span><span class="cmd">ls -lt ./posts/ | head</span></span>
+        <span class="line output">-rw-r--r-- 1 linus linus  8.2K  <span class="highlight">post-2.html</span>  "Why Open Source Wins Every Time"</span>
+        <span class="line output">-rw-r--r-- 1 linus linus  7.8K  <span class="highlight">post-1.html</span>  "Linux at 30: A Look Back"</span>
+        <span class="line">&nbsp;</span>
+        <span class="line"><span class="prompt-char">$</span><span class="cmd">wc -l ./posts/*.html</span></span>
+        <span class="line output">  2 posts total — <span class="highlight">5,200+ words</span> of kernel wisdom</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== POSTS ===== -->
+  <section class="section">
+    <div class="section-header">
+      <span class="section-label">// recent posts</span>
+      <div class="section-line"></div>
+    </div>
+    <div class="blog-grid">
+      <!-- Post 2 (newer) -->
+      <article class="blog-card">
+        <span class="blog-tag">Open Source</span>
+        <h2><a href="post-2.html">Why Open Source Wins Every Time</a></h2>
+        <div class="blog-meta">
+          <span>📅 March 15, 2024</span>
+          <span>⏱ 7 min read</span>
+        </div>
+        <p>
+          Proprietary software had a thirty-year head start. Yet today, open-source powers
+          the internet, the cloud, and every smartphone on the planet. This isn't an accident —
+          it's a natural consequence of how humans build complex systems best.
+        </p>
+        <a href="post-2.html" class="read-more">Read article</a>
+      </article>
+
+      <!-- Post 1 -->
+      <article class="blog-card">
+        <span class="blog-tag">Linux History</span>
+        <h2><a href="post-1.html">Linux at 30: A Look Back at the Kernel That Changed the World</a></h2>
+        <div class="blog-meta">
+          <span>📅 August 25, 2021</span>
+          <span>⏱ 9 min read</span>
+        </div>
+        <p>
+          Thirty years ago, a Finnish student posted a humble message to a Usenet newsgroup.
+          He was just building a hobby OS. He had no idea that message would change the world.
+          A reflection on three decades of Linux.
+        </p>
+        <a href="post-1.html" class="read-more">Read article</a>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===== FEATURED QUOTES ===== -->
+  <section class="section" style="padding-top:0">
+    <div class="section-header">
+      <span class="section-label">// linus --quotes</span>
+      <div class="section-line"></div>
+    </div>
+    <h2 style="margin-bottom:2rem">Notable Quotes</h2>
+
+    <div class="quote-block">
+      <span class="quote-big-mark">"</span>
+      <blockquote>
+        Most good programmers do programming not because they expect to get paid or get adulation
+        by the public, but because it is fun to program.
+      </blockquote>
+      <cite>— Linus Torvalds</cite>
+    </div>
+
+    <div class="quote-block" style="margin-top:1.5rem">
+      <span class="quote-big-mark">"</span>
+      <blockquote>
+        Software is like sex: it's better when it's free.
+      </blockquote>
+      <cite>— Linus Torvalds</cite>
+    </div>
+
+    <div class="quote-block" style="margin-top:1.5rem">
+      <span class="quote-big-mark">"</span>
+      <blockquote>
+        Bad programmers worry about the code. Good programmers worry about data structures
+        and their relationships.
+      </blockquote>
+      <cite>— Linus Torvalds</cite>
+    </div>
+  </section>
+</main>
+
+<!-- ===== FOOTER ===== -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <nav class="footer-links">
+      <a href="../index.html">Home</a>
+      <a href="../about.html">About</a>
+      <a href="../achievements.html">Achievements</a>
+      <a href="index.html">Blog</a>
+    </nav>
+    <p class="footer-copy">A tribute to Linus Torvalds &mdash; made with &lt;3 and open source.</p>
+  </div>
+</footer>
+
+<script src="../js/main.js"></script>
+</body>
+</html>
